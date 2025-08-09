@@ -2,6 +2,14 @@
 
 **SkaldFixer** is a small utility tool designed to automatically fix the settingsX.xml file for Skald projects in Kingdom Come: Deliverance 2 mods.
 
+## What problem does this fix?
+
+When starting Skald to edit your own mod, you might encounter an error that prevents you from continuing. This happens because Skald stores all projects in the `settingsX.xml` file, but it does not add a required attribute (`DatabaseSchema`). Without this attribute, custom mods cannot be loaded by Skald.
+
+Additionally, every time you close Skald, the `settingsX.xml` is regenerated, so the error reoccurs and must be fixed repeatedly.
+
+This tool scans the XML file automatically each time to work around this issue by adding the missing attribute.
+
 ## Features
 Scans the `settingsX.xml` file for `<SkaldProject>` elements missing the DatabaseSchema attribute.
 
@@ -25,7 +33,7 @@ Scans the `settingsX.xml` file for `<SkaldProject>` elements missing the Databas
 
 2. Run SkaldFixer.exe.
 
-3. The tool will update the Settings.xml file and then start the target application automatically.
+3. The tool will update the `settingsX.xml` file and then start the target application automatically.
 
 ## Requirements
 - .NET Runtime (at least .NET 6)
