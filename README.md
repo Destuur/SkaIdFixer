@@ -35,6 +35,10 @@ Scans the `settingsX.xml` file for `<SkaldProject>` elements missing the Databas
 
 3. The tool will update the `settingsX.xml` file and then start the target application automatically.
 
+## IMPORTANT
+When you start Skald and create a new mod, or add an existing mod for the first time to edit it, you must close Skald, run this tool to fix the issue, and then reopen Skald.
+The reason is that after adding a new project, Skald does not include the required `DatabaseSchema` attribute in the `settingsX.xml` file, which prevents the mod from loading properly.
+
 ## Requirements
 - .NET Runtime (at least .NET 6)
 
